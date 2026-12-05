@@ -8,6 +8,7 @@ import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import ScalarFormatter  # noqa: E402
 
 from .config import FIGURAS, TABELAS  # noqa: E402
 
@@ -63,8 +64,32 @@ def legenda_abaixo(fig, ax, ncol: int = 3) -> None:
     fig.subplots_adjust(bottom=0.2)
 
 
+class FormatadorBR(ScalarFormatter):
+    """Rótulos dos eixos com vírgula decimal e sinal de menos tipográfico."""
+
+    def __call__(self, x, pos=None):
+        return super().__call__(x, pos).replace(".", ",").replace("-", "−")
+
+
+def _eixos_em_portugues(fig) -> None:
+    for ax in fig.axes:
+        for eixo in (ax.xaxis, ax.yaxis):
+            if type(eixo.get_major_formatter()) is ScalarFormatter:
+                eixo.set_major_formatter(FormatadorBR())
+
+
 def salvar_figura(fig, nome: str) -> Path:
+    """Grava a figura com título (relatório) e uma cópia sem título em figuras/documento/,
+    para inserção em texto acadêmico com legenda própria."""
+    _eixos_em_portugues(fig)
     arquivo = FIGURAS / f"{nome}.png"
     fig.savefig(arquivo)
+    if fig._suptitle is not None:
+        fig._suptitle.set_text("")
+    for ax in fig.axes:
+        if ax.get_title(loc="left").startswith("Figura"):
+            ax.set_title("", loc="left")
+    (FIGURAS / "documento").mkdir(exist_ok=True)
+    fig.savefig(FIGURAS / "documento" / f"{nome}.png")
     plt.close(fig)
     return arquivo

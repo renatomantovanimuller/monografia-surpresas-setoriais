@@ -1,0 +1,137 @@
+{
+  "etapa": "robustez",
+  "inicio_utc": "2026-12-05T21:37:14+00:00",
+  "fim_utc": "2026-12-05T21:37:32+00:00",
+  "commit_git": "f77b70a-modificado",
+  "config_sha256": "de5b184e34797f418d3fe7787a9fef8281da356df21f47a7497de6dc6affb226",
+  "entradas": {
+    "data/processed/base_mensal.csv": "8b766bbaeecd8777f10ee33d6ffb96352b0066c84abc49c24b44ec6db0fa83a1"
+  },
+  "saidas": {
+    "resultados/tabelas/t10_robustez_setores.csv": "232e1c37e4f0d6d8998d5f4dfc5b5157a725ebf463241e46ee4e866c689f825a",
+    "resultados/tabelas/t10_robustez_setores.md": "e2600b83314715fa23edacaaedbb0810b14087849e1cfcf284799f15c6155c23",
+    "resultados/tabelas/t11_robustez_conjunta.csv": "f4048df1f4489dfb1cb530c9111c38f08d50e067bcf7098205f5da56d3469db9",
+    "resultados/tabelas/t11_robustez_conjunta.md": "89808da56b2f055674011fb60d64706b80073a6c61dbbdcd8d068894206a32bf",
+    "resultados/figuras/f07_robustez.png": "1eb4b68645447691687c3575b569c95c024093da3add5b0323c317f7a0eedc02"
+  },
+  "resumo": {
+    "conjunto": [
+      {
+        "Especificação": "Principal (01/2003–12/2023)",
+        "variante": "Base",
+        "n_meses": 252,
+        "gamma_m": -2.6448162926822514,
+        "gamma_m_ep_nw": 3.5032501068818154,
+        "gamma_m_p": 0.450272539152785,
+        "gamma_m_ic_boot_inf": -8.13977435404557,
+        "gamma_m_ic_boot_sup": 6.455220324637677,
+        "wald_diferencas_zero": 29.747027050931553,
+        "gl": 7,
+        "p_wald": 0.00010565901744585224,
+        "spearman_obs_vs_implicita": -0.5714285714285715,
+        "p_spearman": 0.18020198891152767
+      },
+      {
+        "Especificação": "Principal (01/2003–12/2023)",
+        "variante": "Sem os 5 meses de maior |S|",
+        "n_meses": 247,
+        "gamma_m": -0.8720119059126017,
+        "gamma_m_ep_nw": 4.123366297295953,
+        "gamma_m_p": 0.8325122825902358,
+        "gamma_m_ic_boot_inf": -9.09347903588812,
+        "gamma_m_ic_boot_sup": 7.3709899149265805,
+        "wald_diferencas_zero": 26.42262084884729,
+        "gl": 7,
+        "p_wald": 0.0004231687332910688,
+        "spearman_obs_vs_implicita": 0.10714285714285716,
+        "p_spearman": 0.8191508555699912
+      },
+      {
+        "Especificação": "Principal (01/2003–12/2023)",
+        "variante": "Só meses com reunião",
+        "n_meses": 179,
+        "gamma_m": -2.613824265377989,
+        "gamma_m_ep_nw": 3.5634883246995255,
+        "gamma_m_p": 0.46325257326934466,
+        "gamma_m_ic_boot_inf": -8.288803705100936,
+        "gamma_m_ic_boot_sup": 6.7759727938617775,
+        "wald_diferencas_zero": 33.356300569383926,
+        "gl": 7,
+        "p_wald": 2.272126166384029e-05,
+        "spearman_obs_vs_implicita": -0.28571428571428575,
+        "p_spearman": 0.5345092286010406
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "variante": "Base",
+        "n_meses": 203,
+        "gamma_m": 2.5197681333535296,
+        "gamma_m_ep_nw": 5.195486203242555,
+        "gamma_m_p": 0.6276821720712399,
+        "gamma_m_ic_boot_inf": -7.782669856670558,
+        "gamma_m_ic_boot_sup": 12.216119084088145,
+        "wald_diferencas_zero": 19.951628971475987,
+        "gl": 7,
+        "p_wald": 0.005675116434034433,
+        "spearman_obs_vs_implicita": 0.5,
+        "p_spearman": 0.2531699951003227
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "variante": "Sem os 5 meses de maior |S|",
+        "n_meses": 198,
+        "gamma_m": -0.7162665536118206,
+        "gamma_m_ep_nw": 5.575280787875339,
+        "gamma_m_p": 0.8977755858904842,
+        "gamma_m_ic_boot_inf": -11.066921915047855,
+        "gamma_m_ic_boot_sup": 10.136581900324424,
+        "wald_diferencas_zero": 18.037934799195874,
+        "gl": 7,
+        "p_wald": 0.011800015440879608,
+        "spearman_obs_vs_implicita": 0.14285714285714288,
+        "p_spearman": 0.7599453002180927
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "variante": "Só meses com reunião",
+        "n_meses": 134,
+        "gamma_m": 2.3502898011588975,
+        "gamma_m_ep_nw": 5.283023275042658,
+        "gamma_m_p": 0.656409430676223,
+        "gamma_m_ic_boot_inf": -8.224907244781877,
+        "gamma_m_ic_boot_sup": 12.52760206749396,
+        "wald_diferencas_zero": 27.699694033807848,
+        "gl": 7,
+        "p_wald": 0.00024921432940574925,
+        "spearman_obs_vs_implicita": 0.3214285714285715,
+        "p_spearman": 0.48207203829967776
+      }
+    ],
+    "meses_excluidos": {
+      "principal": [
+        "2003-08",
+        "2003-11",
+        "2004-01",
+        "2009-04",
+        "2011-09"
+      ],
+      "comum": [
+        "2009-04",
+        "2009-06",
+        "2010-04",
+        "2011-09",
+        "2021-10"
+      ]
+    }
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2"
+  }
+}

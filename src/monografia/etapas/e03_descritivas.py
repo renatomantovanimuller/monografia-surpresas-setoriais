@@ -10,7 +10,7 @@ import pandas as pd
 
 from .. import dados
 from ..config import DADOS_PROCESSADOS, ESPECIFICACOES, SETORES, periodo, recortar, rotulo_especificacao
-from ..saidas import CINZA, COR, MARCADOR, plt, salvar_figura, salvar_tabela
+from ..saidas import CINZA, COR, MARCADOR, legenda_abaixo, plt, salvar_figura, salvar_tabela
 
 NOME = "descritivas"
 TITULO = "Base mensal, estatísticas descritivas e figuras da surpresa"
@@ -119,7 +119,8 @@ def executar() -> tuple[list, dict]:
     ax.set_xlabel("Surpresa mensal (p.p.)")
     ax.set_ylabel("Retorno mensal do mercado (%)")
     ax.set_title("Figura 3 — Surpresa e retorno do mercado", loc="left")
-    ax.legend(loc="lower left", fontsize=8)
+    legenda_abaixo(fig, ax, ncol=1)
+    fig.subplots_adjust(bottom=0.28)
     saidas.append(salvar_figura(fig, "f03_dispersao_mercado"))
 
     dp = {e: recortar(base, e)["surpresa"].std() for e in esp}

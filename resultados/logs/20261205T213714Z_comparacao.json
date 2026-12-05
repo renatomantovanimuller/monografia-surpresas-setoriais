@@ -1,0 +1,62 @@
+{
+  "etapa": "comparacao",
+  "inicio_utc": "2026-12-05T21:37:08+00:00",
+  "fim_utc": "2026-12-05T21:37:14+00:00",
+  "commit_git": "f77b70a-modificado",
+  "config_sha256": "de5b184e34797f418d3fe7787a9fef8281da356df21f47a7497de6dc6affb226",
+  "entradas": {
+    "data/processed/base_mensal.csv": "8b766bbaeecd8777f10ee33d6ffb96352b0066c84abc49c24b44ec6db0fa83a1"
+  },
+  "saidas": {
+    "resultados/tabelas/t07_comparacao_beta.csv": "33e7fc0c9624ed7a111264fcd9c5eca42002983894ef1ef4ae59147d2a4889bd",
+    "resultados/tabelas/t07_comparacao_beta.md": "51c4ddad538a3a3043a674f380b503aa4abee1b2c0aec4ab96f83c64053601c0",
+    "resultados/tabelas/t07_comparacao_beta_completa.csv": "39fa28ca9cb5f922d52a14ed8df54933d14963a474031678ab574a54e54527af",
+    "resultados/tabelas/t08_testes_conjuntos.csv": "4f246c532f6cc470d5b2decb2a2e425ee6156a4b7beccaf493f7d47e7b808a67",
+    "resultados/tabelas/t08_testes_conjuntos.md": "c7d5c3f184a1da73966268acde47fa348d71d8be216d0a340f983a64a59c6823",
+    "resultados/tabelas/t09_delta_condicional.csv": "5fc6a250527e0c3fc761c7bb2d10dc3e88d5ea3dd46a2921c824bc746df4fb3a",
+    "resultados/tabelas/t09_delta_condicional.md": "184e8f511b219095cb52dcf4c92d50a4659d39926aeb8a39227f96d6814cb29e",
+    "resultados/figuras/f06_45graus.png": "3044cea9b949f6988c935aa14a114169d6d120950ebb2393800b417b5d01ea54"
+  },
+  "resumo": {
+    "testes_conjuntos": [
+      {
+        "variante": "Principal (01/2003–12/2023)",
+        "n_meses": 252,
+        "gamma_m": -2.6448162926822514,
+        "gamma_m_ep_nw": 3.5032501068818154,
+        "gamma_m_p": 0.450272539152785,
+        "gamma_m_ic_boot_inf": -8.13977435404557,
+        "gamma_m_ic_boot_sup": 6.455220324637677,
+        "wald_diferencas_zero": 29.747027050931553,
+        "gl": 7,
+        "p_wald": 0.00010565901744585224,
+        "spearman_obs_vs_implicita": -0.5714285714285715,
+        "p_spearman": 0.18020198891152767
+      },
+      {
+        "variante": "Amostra comum (02/2007–12/2023)",
+        "n_meses": 203,
+        "gamma_m": 2.5197681333535296,
+        "gamma_m_ep_nw": 5.195486203242555,
+        "gamma_m_p": 0.6276821720712399,
+        "gamma_m_ic_boot_inf": -7.782669856670558,
+        "gamma_m_ic_boot_sup": 12.216119084088145,
+        "wald_diferencas_zero": 19.951628971475987,
+        "gl": 7,
+        "p_wald": 0.005675116434034433,
+        "spearman_obs_vs_implicita": 0.5,
+        "p_spearman": 0.2531699951003227
+      }
+    ]
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2"
+  }
+}

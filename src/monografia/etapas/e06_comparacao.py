@@ -38,8 +38,9 @@ def delta_condicional(b: pd.DataFrame, rotulo: str) -> pd.DataFrame:
 
 def figura_45(comp: pd.DataFrame) -> plt.Figure:
     fig, eixos = plt.subplots(1, len(ESPECIFICACOES), figsize=(10, 5.2), sharey=True)
-    lo = min(comp["gamma_ic_inf"].min(), comp["implicita"].min()) - 2
-    hi = max(comp["gamma_ic_sup"].max(), comp["implicita"].max()) + 2
+    # limites pelos pontos estimados; intervalos mais largos ficam truncados na borda do gráfico
+    pts = pd.concat([comp["gamma_obs"], comp["implicita"]])
+    lo, hi = pts.min() - 6, pts.max() + 6
     for ax, e in zip(eixos, ESPECIFICACOES):
         c = comp[comp["variante"] == rotulo_especificacao(e)].sort_values("gamma_obs")
         ax.plot([lo, hi], [lo, hi], color=CINZA, linestyle="--", linewidth=1.1, label="45°: γᵢ = βᵢγₘ")
@@ -47,13 +48,17 @@ def figura_45(comp: pd.DataFrame) -> plt.Figure:
             ax.plot([r["implicita"]] * 2, [r["gamma_ic_inf"], r["gamma_ic_sup"]], color=COR[e], alpha=0.35, linewidth=2)
         ax.scatter(c["implicita"], c["gamma_obs"], color=COR[e], marker=MARCADOR[e], s=40, zorder=3,
                    edgecolor="white", linewidth=0.8)
-        # rótulos à direita, em ordem vertical, ligados ao ponto: evita sobreposição
-        xs_rot = hi - (hi - lo) * 0.30
-        ys_rot = pd.Series(range(len(c)), dtype=float) * (hi - lo) * 0.075 + lo + (hi - lo) * 0.06
+        # rótulos ao lado de cada ponto, afastados verticalmente só o necessário para não se sobreporem
+        folga = (hi - lo) * 0.045
+        ys_rot, ultimo = [], -float("inf")
+        for y in c["gamma_obs"]:
+            ultimo = max(y, ultimo + folga)
+            ys_rot.append(ultimo)
+        excesso = (ys_rot[-1] - c["gamma_obs"].iloc[-1]) / 2
         for (_, r), yr in zip(c.iterrows(), ys_rot):
-            ax.annotate(f"{r['setor']}", (r["implicita"], r["gamma_obs"]), xytext=(xs_rot, yr),
-                        fontsize=8, color=TEXTO, va="center",
-                        arrowprops={"arrowstyle": "-", "color": "#b5b5b5", "linewidth": 0.6})
+            ax.annotate(r["setor"], (r["implicita"], r["gamma_obs"]), xytext=(r["implicita"] + (hi - lo) * 0.06,
+                        yr - excesso), fontsize=8, color=TEXTO, va="center",
+                        arrowprops={"arrowstyle": "-", "color": "#b5b5b5", "linewidth": 0.6, "shrinkA": 0, "shrinkB": 3})
         ax.set_xlim(lo, hi)
         ax.set_ylim(lo, hi)
         ax.set_aspect("equal")
@@ -63,7 +68,8 @@ def figura_45(comp: pd.DataFrame) -> plt.Figure:
         ax.set_xlabel("Resposta implícita pelo beta, β̂ᵢγ̂ₘ (p.p.)")
     eixos[0].set_ylabel("Resposta estimada, γ̂ᵢ (p.p.), IC 95%")
     eixos[0].legend(loc="upper left", fontsize=8)
-    fig.suptitle("Figura 6 — Resposta observada × resposta implícita pelo beta", x=0.02, ha="left", fontsize=11)
+    fig.suptitle("Figura 6 — Resposta observada × resposta implícita pelo beta (IC truncados na borda)", x=0.02,
+                 ha="left", fontsize=11)
     return fig
 
 

@@ -1,6 +1,6 @@
 # Relatório de resultados
 
-Gerado em 05/12/2026 20:49 UTC · commit `3838269-modificado` · bootstrap: 9999 réplicas, blocos de 6 meses, semente 20261130.
+Gerado em 05/12/2026 21:37 UTC · commit `f77b70a-modificado` · bootstrap: 9999 réplicas, blocos de 6 meses, semente 20261130.
 
 Arquivo gerado automaticamente por `python main.py 9`. Não editar à mão.
 
