@@ -1,0 +1,79 @@
+{
+  "etapa": "respostas",
+  "inicio_utc": "2026-12-05T20:14:43+00:00",
+  "fim_utc": "2026-12-05T20:14:43+00:00",
+  "commit_git": "a8bc885",
+  "config_sha256": "c224e3180dbd7df7ac19468fd0787f18906b283188bbe7875e90e0afc8761feb",
+  "entradas": {
+    "data/processed/base_mensal.csv": "d0c43b1f12e4b0122e8a28d6836c54d454be2db2554e852138cb5b5834ee082a"
+  },
+  "saidas": {
+    "resultados/tabelas/t05_respostas.csv": "1ab158fd471cadc7b9891f97c6659570d10638227591243c9d5e177fd22879e6",
+    "resultados/tabelas/t05_respostas.md": "35d7024203960d6ad4dd4f6dfc1bae197e6be81687ea2dd02e546f5942fb94f7",
+    "resultados/tabelas/t05b_respostas_bruto_e_excedente.csv": "2afdcf00c0cafeb989d52e5b0e423fec43d8606b99ee73795e9a376dbfe7af26",
+    "resultados/tabelas/t05b_respostas_bruto_e_excedente.md": "473cee60f622176d4215a01da3b9ebcca2e4bdd220373cc623b8d972a6a4bb35",
+    "resultados/tabelas/t06_teste_igualdade.csv": "a2b0a07d336ae2596348b9a44d36485440cc09137a0fa9e51b2a8bf00643221a",
+    "resultados/tabelas/t06_teste_igualdade.md": "47be4b762c11f5886096515abe6864e84b1345ce794731efcfc9e9842da92f1d",
+    "resultados/figuras/f05_respostas.png": "33d67c71cfd277ef9472c9f2dc77ee93e1edf836dd7369206516c1d3741b4d56"
+  },
+  "resumo": {
+    "mercado": [
+      {
+        "Especificação": "Principal (01/2003–12/2023)",
+        "γ": -2.6448162926822514,
+        "EP (NW)": 3.5032501068818154,
+        "p-valor": 0.450272539152785
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "γ": 2.519768133353528,
+        "EP (NW)": 5.195486203242555,
+        "p-valor": 0.6276821720712399
+      }
+    ],
+    "igualdade": [
+      {
+        "Especificação": "Principal (01/2003–12/2023)",
+        "Retorno": "bruto",
+        "Wald": 33.943837393900864,
+        "gl": 6,
+        "p-valor": 6.897485359678695e-06,
+        "Observações": 1715
+      },
+      {
+        "Especificação": "Principal (01/2003–12/2023)",
+        "Retorno": "excedente",
+        "Wald": 34.080721271466864,
+        "gl": 6,
+        "p-valor": 6.490202074611844e-06,
+        "Observações": 1715
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "Retorno": "bruto",
+        "Wald": 13.622390088700143,
+        "gl": 6,
+        "p-valor": 0.03415078609498526,
+        "Observações": 1421
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "Retorno": "excedente",
+        "Wald": 13.622390082297837,
+        "gl": 6,
+        "p-valor": 0.034150786176767436,
+        "Observações": 1421
+      }
+    ]
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2"
+  }
+}
