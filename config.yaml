@@ -1,0 +1,42 @@
+# Todas as escolhas metodológicas do projeto. O código lê daqui; nada está fixado nos scripts.
+
+especificacoes:
+  principal:
+    descricao: "Amostra completa da série de surpresas"
+    inicio: "2003-01"
+    fim: "2023-12"
+  comum:
+    descricao: "Amostra comum: período em que as 7 carteiras coexistem (Construção começa em fev./2007)"
+    inicio: "2007-02"
+    fim: "2023-12"
+
+robustez:                     # aplicadas a cada especificação (roteiro 4.8 e 5.6)
+  excluir_maiores_surpresas: 5   # retira os meses de maior |S|
+  so_meses_com_reuniao: true     # retira os meses sem reunião do Copom (S = 0)
+
+dados:
+  nefin_portfolios: data/raw/7_portfolios_sorted_by_industry.xls
+  nefin_aba_retornos: "Value Weighted Returns"   # roteiro 4.1: preferencialmente value-weighted
+  nefin_aba_n_acoes: "Number of stocks"
+  nefin_fatores_diarios: data/raw/nefin_factors.csv
+  nefin_fatores_mensais: data/raw/nefin_factors_monthly.csv
+  gomes_eventos: data/raw/Gomesetal2025_surprise.csv
+  gomes_mensal: data/raw/Gomesetal2025_shock.csv
+  gomes_n_eventos: 179                            # Gomes et al. (2025), seção 2.1, para 2003-2023
+
+setores:                      # código NEFIN -> nome em português usado em tabelas e figuras
+  Industry_1: Produtos básicos
+  Industry_2: Construção
+  Industry_3: Consumo
+  Industry_4: Energia
+  Industry_5: Financeiro
+  Industry_6: Indústria
+  Industry_7: Outros
+
+inferencia:
+  nivel_ic: 0.95
+  # Newey-West (Bartlett) com defasagem floor(4 (T/100)^(2/9)), calculada para cada regressão
+  bootstrap:
+    replicacoes: 9999
+    bloco_meses: 6            # blocos móveis de meses: preserva correlação entre setores e no tempo
+    semente: 20261130

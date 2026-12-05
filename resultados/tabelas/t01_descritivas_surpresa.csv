@@ -1,0 +1,16 @@
+Estatística,Principal (01/2003–12/2023),Amostra comum (02/2007–12/2023)
+Meses,252.000000,203.000000
+Meses com reunião,179.000000,134.000000
+Proporção de meses com S = 0,0.317460,0.354680
+Média (p.p.),-0.011433,-0.006468
+Desvio-padrão (p.p.),0.115703,0.087959
+"Desvio-padrão, meses com reunião (p.p.)",0.137121,0.108248
+Mínimo,-0.820000,-0.391000
+Percentil 5,-0.185000,-0.171300
+Percentil 25,-0.025250,-0.021000
+Mediana,0.000000,0.000000
+Percentil 75,0.012250,0.010000
+Percentil 95,0.144500,0.130700
+Máximo,0.380000,0.380000
+Amplitude,1.200000,0.771000
+Proporção |S| ≥ 10 pb (meses com reunião),0.256983,0.231343
