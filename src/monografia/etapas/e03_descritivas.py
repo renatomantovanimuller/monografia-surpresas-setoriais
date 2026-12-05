@@ -1,4 +1,4 @@
-"""Etapa 3 — Base mensal e análise descritiva das surpresas (roteiro 4.2 e 5.1).
+"""Etapa 3 — Base mensal e análise descritiva das surpresas
 
 Saídas por especificação: estatísticas da surpresa, dos retornos e do número de ações por carteira;
 maiores surpresas; figuras da série, do histograma e da dispersão surpresa × mercado.
@@ -13,7 +13,7 @@ from ..config import DADOS_PROCESSADOS, ESPECIFICACOES, SETORES, periodo, recort
 from ..saidas import CINZA, COR, MARCADOR, plt, salvar_figura, salvar_tabela
 
 NOME = "descritivas"
-TITULO = "Base mensal, estatísticas descritivas e figuras da surpresa (seção 4.2)"
+TITULO = "Base mensal, estatísticas descritivas e figuras da surpresa"
 
 
 def entradas() -> list:

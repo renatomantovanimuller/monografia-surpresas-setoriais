@@ -1,0 +1,5 @@
+Especificação,Medida,Meses,Média,Desvio-padrão,Mínimo,Máximo,Autocorrelação (1),% de meses = 0,Corr. surpresa × choque
+Principal (06/2003–12/2023),Surpresa,247,-0.012960,0.116054,-0.820000,0.380000,0.092605,32.388664,0.305505
+Principal (06/2003–12/2023),Choque estrutural,247,0.000000,0.691874,-3.328257,2.005822,-0.040776,0.000000,0.305505
+Amostra comum (02/2007–12/2023),Surpresa,203,-0.006468,0.087959,-0.391000,0.380000,0.067474,35.467980,0.166929
+Amostra comum (02/2007–12/2023),Choque estrutural,203,-0.002771,0.629588,-2.290934,2.005822,-0.197474,0.000000,0.166929

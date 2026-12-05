@@ -16,7 +16,7 @@ python main.py              # menu: lista as etapas e pergunta quais rodar
 python main.py --listar     # estado de cada etapa (última execução, entradas disponíveis)
 python main.py 1-3          # roda as etapas 1 a 3
 python main.py 6            # roda só a etapa 6
-python main.py --tudo       # roda as etapas 1 a 8
+python main.py --tudo       # roda as etapas 1 a 9
 python main.py --verificar  # confere o hash dos dados brutos e roda os testes de integridade
 ```
 
@@ -24,28 +24,29 @@ Python 3.11 ou superior. Funciona em Windows, macOS e Linux.
 
 ## Etapas
 
-| # | Etapa | Roteiro | Gera |
-|---|---|---|---|
-| 1 | Retornos mensais do NEFIN (diário → mensal) e validação contra o arquivo mensal publicado | 4.1 | `data/processed/retornos_mensais.csv`, `n_acoes_mensal.csv` |
-| 2 | Série mensal de surpresas (Gomes et al., 2025): 179 eventos, sinal, agregação | 4.1 | `data/processed/surpresa_mensal.csv`, `surpresa_eventos.csv` |
-| 3 | Base mensal e estatísticas descritivas | 4.2, 5.1 | Tabelas 1–3, Figuras 1–3 |
-| 4 | Passo 3: betas de mercado | 3.1, 4.5 | Tabela 4, Figura 4 |
-| 5 | Passos 1 e 2: resposta do mercado e dos setores; teste de igualdade | 3.2, 4.3, 4.4 | Tabelas 5–6, Figura 5 |
-| 6 | Passo 4: resposta observada × implícita pelo beta (bootstrap) | 3.3, 4.6, 4.7 | Tabelas 7–9, Figura 6 |
-| 7 | Robustez: sem as 5 maiores surpresas; só meses com reunião | 4.8, 5.6 | Tabelas 10–11, Figura 7 |
-| 8 | Relatório consolidado | — | `resultados/RELATORIO.md` |
+| # | Etapa | Gera |
+|---|---|---|
+| 1 | Retornos mensais do NEFIN (diário → mensal) e validação contra o arquivo mensal publicado | `data/processed/retornos_mensais.csv`, `n_acoes_mensal.csv` |
+| 2 | Séries mensais de surpresa e de choque estrutural (Gomes et al., 2025): 179 eventos, sinal, agregação | `data/processed/surpresa_mensal.csv`, `surpresa_eventos.csv` |
+| 3 | Base mensal e estatísticas descritivas | Tabelas 1–3, Figuras 1–3 |
+| 4 | Passo 3: betas de mercado | Tabela 4, Figura 4 |
+| 5 | Passos 1 e 2: resposta do mercado e dos setores; teste de igualdade | Tabelas 5–6, Figura 5 |
+| 6 | Passo 4: resposta observada × implícita pelo beta (bootstrap) | Tabelas 7–9, Figura 6 |
+| 7 | Robustez amostral: sem as 5 maiores surpresas; só meses com reunião | Tabelas 10–11, Figura 7 |
+| 8 | Robustez: choque monetário estrutural (proxy-SVAR) no lugar da surpresa | Tabelas 12–15, Figuras 8–9 |
+| 9 | Relatório consolidado | `resultados/RELATORIO.md` |
 
 Cada etapa confere se suas entradas existem e informa qual etapa rodar antes, se faltar algo.
 Todas as etapas de estimação rodam as duas especificações definidas em `config.yaml`:
 **principal** (jan./2003–dez./2023, 252 meses) e **amostra comum** (fev./2007–dez./2023, 203 meses,
-período em que as 7 carteiras coexistem).
+período em que as 7 carteiras coexistem). A fundamentação de cada passo está em `METODOLOGIA.md`.
 
 ## Estrutura
 
 ```
 ├── main.py                      ponto de entrada (menu e linha de comando)
 ├── config.yaml                  todas as escolhas: amostras, robustez, bootstrap, IC
-├── METODOLOGIA.md               equações, decisões e correspondência com o roteiro
+├── METODOLOGIA.md               estratégia empírica, dados, inferência e robustez
 ├── data/
 │   ├── raw/                     dados originais, nunca editados (+ SHA256SUMS.txt e FONTES.md)
 │   └── processed/               séries geradas pelas etapas 1–3
@@ -56,7 +57,7 @@ período em que as 7 carteiras coexistem).
 │   ├── comparacao.py            Passo 4 (γᵢ × βᵢγₘ) com inferência por bootstrap
 │   ├── saidas.py                tabelas (CSV + Markdown pt-BR) e estilo das figuras
 │   ├── registro.py              trilha de auditoria
-│   └── etapas/e01 … e08         uma etapa por arquivo
+│   └── etapas/e01 … e09         uma etapa por arquivo
 ├── tests/test_integridade.py    testes das transformações de dados
 └── resultados/
     ├── tabelas/                 cada tabela em .csv (valores completos) e .md (formatada)
@@ -82,4 +83,5 @@ período em que as 7 carteiras coexistem).
 - **NEFIN/FEA-USP:** carteiras setoriais (ponderadas por valor), fator de mercado e taxa livre de risco.
   https://nefin.com.br
 - **Gomes, Iachan, Ruhe e Santos (2025):** surpresas monetárias por reunião do Copom, medidas no
-  contrato futuro de DI. https://sites.google.com/view/anapaularuhe/research
+  contrato futuro de DI, e choque monetário estrutural mensal identificado por proxy-SVAR.
+  https://sites.google.com/view/anapaularuhe/research

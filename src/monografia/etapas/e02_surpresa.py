@@ -1,7 +1,9 @@
-"""Etapa 2 — Série mensal de surpresas de Gomes, Iachan, Ruhe e Santos (2025) (roteiro 4.1).
+"""Etapa 2 — Séries mensais de surpresa e de choque monetário de Gomes, Iachan, Ruhe e Santos (2025).
 
 Regras:
-  * usa a série de surpresas por reunião (não a de choques estruturais);
+  * medida principal: surpresas por reunião, agregadas ao mês;
+  * medida alternativa (robustez): choque estrutural mensal recuperado pelos autores no proxy-SVAR,
+    normalizado para elevar a Selic em 0,25 p.p. no impacto; disponível de 2003-06 a 2023-12;
   * agrega pela data de medição (`date`, abertura do dia útil seguinte à reunião): é o critério
     dos autores e o coerente com o retorno mensal — reunião no último dia útil do mês só afeta
     os preços no mês seguinte;
@@ -17,7 +19,7 @@ import pandas as pd
 from ..config import CFG, DADOS_PROCESSADOS, ESPECIFICACOES, caminho, periodo
 
 NOME = "surpresa"
-TITULO = "Série mensal de surpresas monetárias e verificações de sinal/agregação"
+TITULO = "Séries mensais de surpresa e de choque monetário; verificações de sinal e agregação"
 SAIDA = DADOS_PROCESSADOS / "surpresa_mensal.csv"
 SAIDA_EVENTOS = DADOS_PROCESSADOS / "surpresa_eventos.csv"
 
@@ -48,6 +50,7 @@ def construir() -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     pub = pd.read_csv(caminho("gomes_mensal"), index_col=0, parse_dates=["date"])
     pub.index = pub["date"].dt.to_period("M")
     comum = pub.index.intersection(meses)
+    base["choque"] = pub["shock"].reindex(meses)
     verif = {
         "n_eventos": len(ev),
         "eventos_sem_data_reuniao": int(ev["meeting_date"].isna().sum()),
@@ -58,6 +61,9 @@ def construir() -> tuple[pd.DataFrame, pd.DataFrame, dict]:
         "max_dif_serie_autores": float((mensal.loc[comum] - pub.loc[comum, "surprise"]).abs().max()),
         "reunioes_absorvidas_no_mes_seguinte": int((ev["meeting_date"].dt.to_period("M") != ev["mes_medicao"]).sum()),
         "meses_sem_reuniao": int((n_ev == 0).sum()),
+        "choque_meses": int(base["choque"].notna().sum()),
+        "choque_inicio": str(base["choque"].first_valid_index()),
+        "corr_surpresa_choque": float(base[["surpresa", "choque"]].corr().iloc[0, 1]),
     }
     return base, ev.drop(columns="mes_medicao"), verif
 
@@ -76,4 +82,6 @@ def executar() -> tuple[list, dict]:
     print(f"  Série reconstruída = série dos autores em {v['meses_comparados_com_autores']} meses "
           f"(max|Δ| = {v['max_dif_serie_autores']:.1e}); reuniões de fim de mês no mês seguinte: "
           f"{v['reunioes_absorvidas_no_mes_seguinte']}")
+    print(f"  Choque estrutural: {v['choque_meses']} meses a partir de {v['choque_inicio']}; "
+          f"corr(surpresa, choque) = {v['corr_surpresa_choque']:.3f}")
     return [SAIDA, SAIDA_EVENTOS], v

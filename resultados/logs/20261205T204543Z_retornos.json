@@ -1,0 +1,34 @@
+{
+  "etapa": "retornos",
+  "inicio_utc": "2026-12-05T20:45:42+00:00",
+  "fim_utc": "2026-12-05T20:45:43+00:00",
+  "commit_git": "3838269-modificado",
+  "config_sha256": "c1e8637256a2bbf02dcd33028a2950a2fe6a54938929bdd2e07062d067f6b5c3",
+  "entradas": {
+    "data/raw/7_portfolios_sorted_by_industry.xls": "07cb3372146fdccc4b1ccfe691f37a1f97492182f7bce3a5209e517d7aa86665",
+    "data/raw/nefin_factors.csv": "6d6b60351c119238aa8767da05ad4566966442d511e73210b58c04007c64e813",
+    "data/raw/nefin_factors_monthly.csv": "1dc5f269923ba516ac4de654a61827a87f297e244311a5dfb0938c2b97d05993"
+  },
+  "saidas": {
+    "data/processed/retornos_mensais.csv": "9debcea60b901570715c4b7cc2e1d0d5d38af68c3afc83f9c827f42558955e4d",
+    "data/processed/n_acoes_mensal.csv": "4b165ef55b276ed7b6da1a63bdc41246ba3be3e5fc05460882832857545659e4"
+  },
+  "resumo": {
+    "meses_comparados_com_arquivo_mensal": 308,
+    "max_dif_rf": 9.974659986866641e-17,
+    "max_dif_mercado_excesso": 2.6645352591003757e-15,
+    "meses_sem_dado": {
+      "Construção": 73
+    }
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2"
+  }
+}

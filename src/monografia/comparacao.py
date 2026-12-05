@@ -1,7 +1,7 @@
-"""Passo 4 do roteiro: resposta observada (γᵢ) × resposta implícita pelo beta (βᵢγₘ).
+"""Passo 4: resposta observada (γᵢ) × resposta implícita pelo beta (βᵢγₘ).
 
-Para cada setor, na mesma amostra:
-    γₘ : MQO de Rₘ (bruto, %) em S          γᵢ : MQO de Rᵢ (bruto, %) em S
+Para cada setor, na mesma amostra, com X = surpresa (principal) ou choque estrutural (robustez):
+    γₘ : MQO de Rₘ (bruto, %) em X          γᵢ : MQO de Rᵢ (bruto, %) em X
     βᵢ : MQO de Rᵢ − Rf em Rₘ − Rf           dᵢ = γᵢ − βᵢγₘ
 Inferência de dᵢ por bootstrap em blocos móveis de meses (linhas inteiras da base: preserva a
 correlação entre setores e no tempo); IC por percentis; p-valor bilateral; ajuste de Holm;
@@ -16,12 +16,12 @@ from scipy import stats
 from .config import SETORES
 from .estatistica import BOOT, NIVEL, holm, inclinacao, indices_blocos, mqo_nw, p_bootstrap
 
-COLUNAS = ["surpresa", "Mercado", "Mercado_exc"] + SETORES + [s + "_exc" for s in SETORES]
+COLUNAS = ["X", "Mercado", "Mercado_exc"] + SETORES + [s + "_exc" for s in SETORES]
 
 
 def _pontos(m: np.ndarray) -> np.ndarray:
     c = {nome: k for k, nome in enumerate(COLUNAS)}
-    S, gm = m[:, c["surpresa"]], inclinacao(m[:, c["Mercado"]], m[:, c["surpresa"]])
+    S, gm = m[:, c["X"]], inclinacao(m[:, c["Mercado"]], m[:, c["X"]])
     out = [gm]
     for s in SETORES:
         gi = inclinacao(m[:, c[s]], S)
@@ -30,19 +30,20 @@ def _pontos(m: np.ndarray) -> np.ndarray:
     return np.array(out)
 
 
-def comparar(base: pd.DataFrame, rotulo: str) -> tuple[pd.DataFrame, dict]:
+def comparar(base: pd.DataFrame, rotulo: str, regressor: str = "surpresa") -> tuple[pd.DataFrame, dict]:
+    base = base.assign(X=base[regressor])
     m = base[COLUNAS].to_numpy(dtype=float)
     est = _pontos(m)
     rng = np.random.default_rng(BOOT["semente"])
     reps = np.array([_pontos(m[indices_blocos(len(m), BOOT["bloco_meses"], rng)])
                      for _ in range(BOOT["replicacoes"])])
     a = (1 - NIVEL) / 2 * 100
-    gm, gm_nw = est[0], mqo_nw(base["Mercado"], base["surpresa"])
+    gm, gm_nw = est[0], mqo_nw(base["Mercado"], base["X"])
 
     linhas = []
     for k, s in enumerate(SETORES):
         j = 1 + 3 * k
-        gi_nw = mqo_nw(base[s], base["surpresa"])
+        gi_nw = mqo_nw(base[s], base["X"])
         imp_b, dif_b = reps[:, j + 1] * reps[:, 0], reps[:, j + 2]
         linhas.append({
             "variante": rotulo, "setor": s, "n_meses": gi_nw["n_meses"],

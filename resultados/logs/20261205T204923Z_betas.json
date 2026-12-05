@@ -1,0 +1,47 @@
+{
+  "etapa": "betas",
+  "inicio_utc": "2026-12-05T20:49:22+00:00",
+  "fim_utc": "2026-12-05T20:49:23+00:00",
+  "commit_git": "3838269-modificado",
+  "config_sha256": "de5b184e34797f418d3fe7787a9fef8281da356df21f47a7497de6dc6affb226",
+  "entradas": {
+    "data/processed/base_mensal.csv": "8b766bbaeecd8777f10ee33d6ffb96352b0066c84abc49c24b44ec6db0fa83a1"
+  },
+  "saidas": {
+    "resultados/tabelas/t04_betas.csv": "bd0b968196a724bfbd9b0470f33ace2c23c7fefd45778d16622ba2462e870a6f",
+    "resultados/tabelas/t04_betas.md": "d634c7fd9b4035d683547725c8b2ae6cecdb71f4c3652ab03e9bdf7b1d383126",
+    "resultados/figuras/f04_betas.png": "c01abc356f9b4e7468f2c46642c6a9b53f6803d84d043467e496dc201ca041ab"
+  },
+  "resumo": {
+    "betas": {
+      "principal": {
+        "Produtos básicos": 0.8499,
+        "Construção": 1.5128,
+        "Consumo": 0.6885,
+        "Energia": 1.2109,
+        "Financeiro": 1.1957,
+        "Indústria": 1.1912,
+        "Outros": 1.0221
+      },
+      "comum": {
+        "Produtos básicos": 0.8059,
+        "Construção": 1.5128,
+        "Consumo": 0.6792,
+        "Energia": 1.2355,
+        "Financeiro": 1.2262,
+        "Indústria": 1.1661,
+        "Outros": 1.0343
+      }
+    }
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2"
+  }
+}

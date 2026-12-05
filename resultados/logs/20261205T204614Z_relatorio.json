@@ -1,0 +1,41 @@
+{
+  "etapa": "relatorio",
+  "inicio_utc": "2026-12-05T20:46:14+00:00",
+  "fim_utc": "2026-12-05T20:46:14+00:00",
+  "commit_git": "3838269-modificado",
+  "config_sha256": "c1e8637256a2bbf02dcd33028a2950a2fe6a54938929bdd2e07062d067f6b5c3",
+  "entradas": {
+    "resultados/tabelas/t01_descritivas_surpresa.md": "820ac98cd7a9347db7aeca98d1c253de9342c5ed6a069666aecd50d926e68d72",
+    "resultados/tabelas/t02_maiores_surpresas.md": "920e3ae776d8ad9835c9a611c6a9af58ade2af059b4147bf742c46756bd8c93c",
+    "resultados/tabelas/t03_descritivas_retornos.md": "ca631d8b4f533f26fcad467f620953dd2471862b27a09017fc863d0a02fe5918",
+    "resultados/tabelas/t04_betas.md": "d634c7fd9b4035d683547725c8b2ae6cecdb71f4c3652ab03e9bdf7b1d383126",
+    "resultados/tabelas/t05_respostas.md": "35d7024203960d6ad4dd4f6dfc1bae197e6be81687ea2dd02e546f5942fb94f7",
+    "resultados/tabelas/t06_teste_igualdade.md": "47be4b762c11f5886096515abe6864e84b1345ce794731efcfc9e9842da92f1d",
+    "resultados/tabelas/t07_comparacao_beta.md": "51c4ddad538a3a3043a674f380b503aa4abee1b2c0aec4ab96f83c64053601c0",
+    "resultados/tabelas/t08_testes_conjuntos.md": "c7d5c3f184a1da73966268acde47fa348d71d8be216d0a340f983a64a59c6823",
+    "resultados/tabelas/t09_delta_condicional.md": "184e8f511b219095cb52dcf4c92d50a4659d39926aeb8a39227f96d6814cb29e",
+    "resultados/tabelas/t11_robustez_conjunta.md": "89808da56b2f055674011fb60d64706b80073a6c61dbbdcd8d068894206a32bf",
+    "resultados/tabelas/t10_robustez_setores.md": "e2600b83314715fa23edacaaedbb0810b14087849e1cfcf284799f15c6155c23",
+    "resultados/tabelas/t12_choque_propriedades.md": "b3041f42a27d0cb3cab546b2302ec776320cfd6f0ade77b2b1d814678ee5950b",
+    "resultados/tabelas/t15_choque_testes_conjuntos.md": "25a105046e704b4512791b4b79ff11b93dd8dac12551804eadb6ee29202aa187",
+    "resultados/tabelas/t14_choque_comparacao_beta.md": "74ea3462e379a3d4dc0331b454b4e5a97b8ec26ccda0c2b377ef7b1d6792daab",
+    "resultados/tabelas/t13_choque_respostas.md": "19f7c01ab22a7dfc251dac0fb936754f9bae82a89656d7ee3c0766b1d5df5d4f"
+  },
+  "saidas": {
+    "resultados/RELATORIO.md": "1507a7422f4a4ce547d40ef7fa2a10621aceda749a861d08adbdcc056165724c"
+  },
+  "resumo": {
+    "figuras": 9,
+    "tabelas": 16
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2"
+  }
+}

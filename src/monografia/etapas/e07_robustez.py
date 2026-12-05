@@ -1,4 +1,4 @@
-"""Etapa 7 — Robustez (roteiro 4.8 e 5.6), aplicada a cada especificação:
+"""Etapa 7 — Robustez amostral, aplicada a cada especificação:
 
   * sem os k meses de maior |S| (k em config.yaml);
   * só meses com reunião do Copom (exclui os meses com S = 0 por ausência de reunião).
@@ -14,7 +14,7 @@ from ..config import CFG, ESPECIFICACOES, SETORES, recortar, rotulo_especificaca
 from ..saidas import CINZA, COR, MARCADOR, legenda_abaixo, plt, salvar_figura, salvar_tabela
 
 NOME = "robustez"
-TITULO = "Robustez — sem as maiores surpresas e só meses com reunião"
+TITULO = "Robustez amostral — sem as maiores surpresas e só meses com reunião"
 
 
 def entradas() -> list:

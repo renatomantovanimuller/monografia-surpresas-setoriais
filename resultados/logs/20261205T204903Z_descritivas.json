@@ -1,0 +1,42 @@
+{
+  "etapa": "descritivas",
+  "inicio_utc": "2026-12-05T20:49:03+00:00",
+  "fim_utc": "2026-12-05T20:49:03+00:00",
+  "commit_git": "3838269-modificado",
+  "config_sha256": "de5b184e34797f418d3fe7787a9fef8281da356df21f47a7497de6dc6affb226",
+  "entradas": {
+    "data/processed/retornos_mensais.csv": "9debcea60b901570715c4b7cc2e1d0d5d38af68c3afc83f9c827f42558955e4d",
+    "data/processed/surpresa_mensal.csv": "155041dbd8a1b293db49b08a6aa91c3199273875817e7be28ca387d67b4bd84b",
+    "data/processed/surpresa_eventos.csv": "2acf99738954751190e1a8230a7fe38233a0a1284b8e3cff6b62377207094386",
+    "data/processed/n_acoes_mensal.csv": "4b165ef55b276ed7b6da1a63bdc41246ba3be3e5fc05460882832857545659e4"
+  },
+  "saidas": {
+    "data/processed/base_mensal.csv": "8b766bbaeecd8777f10ee33d6ffb96352b0066c84abc49c24b44ec6db0fa83a1",
+    "resultados/tabelas/t01_descritivas_surpresa.csv": "9d678ebc0e111f40302389fa69e1227f2948ed8ae15b51880fcb72031efe2d67",
+    "resultados/tabelas/t01_descritivas_surpresa.md": "820ac98cd7a9347db7aeca98d1c253de9342c5ed6a069666aecd50d926e68d72",
+    "resultados/tabelas/t02_maiores_surpresas.csv": "3de8b68280464b1be304d61bc5c385952409da62177bc2bbfb3351ef5722a9dc",
+    "resultados/tabelas/t02_maiores_surpresas.md": "920e3ae776d8ad9835c9a611c6a9af58ade2af059b4147bf742c46756bd8c93c",
+    "resultados/tabelas/t03_descritivas_retornos.csv": "0a53096a689d1b3a1d96545722dc131e415d34f9857c6cd524fa2ecd73a94bae",
+    "resultados/tabelas/t03_descritivas_retornos.md": "ca631d8b4f533f26fcad467f620953dd2471862b27a09017fc863d0a02fe5918",
+    "resultados/figuras/f01_surpresa_tempo.png": "0241e8f821918c343bc74bd1fd49577ec52caa04aa080a3e5f58f1a49c4e34a7",
+    "resultados/figuras/f02_histograma.png": "bba08249f14d31c216797bf5e913c1ebca335a951edab57698602e2dd66b3df4",
+    "resultados/figuras/f03_dispersao_mercado.png": "7f65b65bb14b674399ee80e5fbab5990eb1184eb5221bb1a91e035c87151dff3"
+  },
+  "resumo": {
+    "meses_base": 252,
+    "desvio_padrao_surpresa": {
+      "principal": 0.11570342381954027,
+      "comum": 0.08795871392762396
+    }
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2"
+  }
+}

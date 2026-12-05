@@ -1,4 +1,4 @@
-"""Etapa 8 — Relatório consolidado (resultados/RELATORIO.md) com todas as tabelas, figuras e metadados."""
+"""Etapa 9 — Relatório consolidado (resultados/RELATORIO.md) com todas as tabelas, figuras e metadados."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -11,13 +11,16 @@ TITULO = "Relatório consolidado (resultados/RELATORIO.md)"
 SAIDA = RAIZ / "resultados" / "RELATORIO.md"
 
 SECOES = [
-    ("Dados e surpresas (seção 4.2)", ["t01_descritivas_surpresa", "t02_maiores_surpresas", "t03_descritivas_retornos"],
+    ("Dados e surpresas", ["t01_descritivas_surpresa", "t02_maiores_surpresas", "t03_descritivas_retornos"],
      ["f01_surpresa_tempo", "f02_histograma", "f03_dispersao_mercado"]),
     ("Passo 3 — Betas", ["t04_betas"], ["f04_betas"]),
     ("Passos 1 e 2 — Respostas à surpresa", ["t05_respostas", "t06_teste_igualdade"], ["f05_respostas"]),
     ("Passo 4 — Comparação com o beta", ["t07_comparacao_beta", "t08_testes_conjuntos", "t09_delta_condicional"],
      ["f06_45graus"]),
-    ("Robustez", ["t11_robustez_conjunta", "t10_robustez_setores"], ["f07_robustez"]),
+    ("Robustez amostral", ["t11_robustez_conjunta", "t10_robustez_setores"], ["f07_robustez"]),
+    ("Robustez — choque estrutural × surpresa", ["t16_estabilidade_desvios", "t12_choque_propriedades", "t15_choque_testes_conjuntos",
+                                                  "t14_choque_comparacao_beta", "t13_choque_respostas"],
+     ["f08_surpresa_choque", "f09_choque_diferencas"]),
 ]
 
 
@@ -33,7 +36,7 @@ def executar() -> tuple[list, dict]:
         f"Gerado em {datetime.now(timezone.utc):%d/%m/%Y %H:%M} UTC · commit `{commit_git()}` · "
         f"bootstrap: {b['replicacoes']} réplicas, blocos de {b['bloco_meses']} meses, semente {b['semente']}.",
         "",
-        "Arquivo gerado automaticamente por `python main.py 8`. Não editar à mão.",
+        "Arquivo gerado automaticamente por `python main.py 9`. Não editar à mão.",
         "",
         "## Especificações",
         "",

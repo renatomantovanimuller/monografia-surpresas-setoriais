@@ -1,4 +1,4 @@
-"""Etapa 4 — Passo 3 do roteiro: beta de mercado fixo por setor (seções 3.1 e 4.5).
+"""Etapa 4 — Passo 3: beta de mercado fixo por setor.
 
     Rᵢ,ₜ − Rf,ₜ = αᵢ + βᵢ (Rₘ,ₜ − Rf,ₜ) + εᵢ,ₜ     (retornos mensais em %)
 

@@ -1,15 +1,15 @@
 # Relatório de resultados
 
-Gerado em 05/12/2026 20:15 UTC · commit `a8bc885` · bootstrap: 9999 réplicas, blocos de 6 meses, semente 20261130.
+Gerado em 05/12/2026 20:49 UTC · commit `3838269-modificado` · bootstrap: 9999 réplicas, blocos de 6 meses, semente 20261130.
 
-Arquivo gerado automaticamente por `python main.py 8`. Não editar à mão.
+Arquivo gerado automaticamente por `python main.py 9`. Não editar à mão.
 
 ## Especificações
 
 - **principal**: 2003-01 a 2023-12 — Amostra completa da série de surpresas
 - **comum**: 2007-02 a 2023-12 — Amostra comum: período em que as 7 carteiras coexistem (Construção começa em fev./2007)
 
-## Dados e surpresas (seção 4.2)
+## Dados e surpresas
 
 ![f01_surpresa_tempo](figuras/f01_surpresa_tempo.png)
 
@@ -210,7 +210,7 @@ Arquivo gerado automaticamente por `python main.py 8`. Não editar à mão.
 
 
 
-## Robustez
+## Robustez amostral
 
 ![f07_robustez](figuras/f07_robustez.png)
 
@@ -274,6 +274,145 @@ Arquivo gerado automaticamente por `python main.py 8`. Não editar à mão.
 | Amostra comum (02/2007–12/2023) | Só meses com reunião        | Financeiro       |     134 | 7,249   | 1,178 | 4,479       | 0,353          | 9,716          | 0,1884     |
 | Amostra comum (02/2007–12/2023) | Só meses com reunião        | Indústria        |     134 | −2,816  | 1,193 | −5,621      | −11,551        | −1,332         | 0,0742     |
 | Amostra comum (02/2007–12/2023) | Só meses com reunião        | Outros           |     134 | −0,095  | 1,030 | −2,516      | −6,935         | 1,340          | 0,9081     |
+
+
+
+## Robustez — choque estrutural × surpresa
+
+![f08_surpresa_choque](figuras/f08_surpresa_choque.png)
+
+![f09_choque_diferencas](figuras/f09_choque_diferencas.png)
+
+**Tabela 16 — Estabilidade dos desvios em relação ao beta: Financeiro, Indústria e Energia**
+
+| Especificação   | Variante                               | Setor      | Diferença (1 dp)   | p (Holm)   |
+|:----------------|:---------------------------------------|:-----------|:-------------------|:-----------|
+| Principal       | Surpresa — base                        | Financeiro | 0,782              | 0,0056     |
+| Principal       | Surpresa — sem os 5 meses de maior |S| | Financeiro | 0,821              | 0,0014     |
+| Principal       | Surpresa — só meses com reunião        | Financeiro | 0,927              | 0,0000     |
+| Principal       | Choque estrutural                      | Financeiro | 0,198              | 1,0000     |
+| Amostra comum   | Surpresa — base                        | Financeiro | 0,372              | 0,4368     |
+| Amostra comum   | Surpresa — sem os 5 meses de maior |S| | Financeiro | 0,490              | 0,2016     |
+| Amostra comum   | Surpresa — só meses com reunião        | Financeiro | 0,485              | 0,1884     |
+| Amostra comum   | Choque estrutural                      | Financeiro | −0,271             | 1,0000     |
+| Principal       | Surpresa — base                        | Indústria  | −0,834             | 0,0468     |
+| Principal       | Surpresa — sem os 5 meses de maior |S| | Indústria  | −0,663             | 0,0876     |
+| Principal       | Surpresa — só meses com reunião        | Indústria  | −0,948             | 0,0396     |
+| Principal       | Choque estrutural                      | Indústria  | −0,355             | 1,0000     |
+| Amostra comum   | Surpresa — base                        | Indústria  | −0,503             | 0,1400     |
+| Amostra comum   | Surpresa — sem os 5 meses de maior |S| | Indústria  | −0,551             | 0,2292     |
+| Amostra comum   | Surpresa — só meses com reunião        | Indústria  | −0,608             | 0,0742     |
+| Amostra comum   | Choque estrutural                      | Indústria  | −0,231             | 1,0000     |
+| Principal       | Surpresa — base                        | Energia    | 0,096              | 1,0000     |
+| Principal       | Surpresa — sem os 5 meses de maior |S| | Energia    | 0,168              | 1,0000     |
+| Principal       | Surpresa — só meses com reunião        | Energia    | 0,101              | 1,0000     |
+| Principal       | Choque estrutural                      | Energia    | 0,496              | 0,1246     |
+| Amostra comum   | Surpresa — base                        | Energia    | −0,005             | 1,0000     |
+| Amostra comum   | Surpresa — sem os 5 meses de maior |S| | Energia    | 0,184              | 1,0000     |
+| Amostra comum   | Surpresa — só meses com reunião        | Energia    | 0,006              | 1,0000     |
+| Amostra comum   | Choque estrutural                      | Energia    | 0,710              | 0,0028     |
+
+*Nota:* Desvio dᵢ = γᵢ − βᵢγₘ por 1 dp do regressor da variante; p de Holm sobre os 7 setores. Financeiro e Indústria só se afastam do beta com a surpresa e na especificação principal; com o choque estrutural, que incorpora as inovações de inflação, atividade, câmbio e crédito do mês, os dois desvios desaparecem, e Energia passa a se destacar.
+
+
+**Tabela 12 — Propriedades da surpresa e do choque estrutural**
+
+| Especificação                   | Medida            |   Meses | Média   |   Desvio-padrão | Mínimo   |   Máximo | Autocorrelação (1)   | % de meses = 0   |   Corr. surpresa × choque |
+|:--------------------------------|:------------------|--------:|:--------|----------------:|:---------|---------:|:---------------------|:-----------------|--------------------------:|
+| Principal (06/2003–12/2023)     | Surpresa          |     247 | −0,013  |           0,116 | −0,820   |    0,380 | 0,093                | 32,4             |                     0,306 |
+| Principal (06/2003–12/2023)     | Choque estrutural |     247 | 0,000   |           0,692 | −3,328   |    2,006 | −0,041               | 0,0              |                     0,306 |
+| Amostra comum (02/2007–12/2023) | Surpresa          |     203 | −0,006  |           0,088 | −0,391   |    0,380 | 0,067                | 35,5             |                     0,167 |
+| Amostra comum (02/2007–12/2023) | Choque estrutural |     203 | −0,003  |           0,630 | −2,291   |    2,006 | −0,197               | 0,0              |                     0,167 |
+
+*Nota:* Mesma amostra de meses para as duas medidas: a especificação principal começa em 06/2003, primeiro mês do choque estrutural. Unidades: surpresa em p.p.; choque = choque que eleva a Selic em 0,25 p.p. no impacto.
+
+
+**Tabela 15 — Mercado agregado e testes conjuntos: surpresa × choque estrutural**
+
+| Especificação                   | Medida            |   Meses | γₘ     |   EP γₘ (NW) | p γₘ   |   Wald (igualdade) | p (igualdade)   |   Wald (dif. = 0) | p (dif. = 0)   |
+|:--------------------------------|:------------------|--------:|:-------|-------------:|:-------|-------------------:|:----------------|------------------:|:---------------|
+| Principal (06/2003–12/2023)     | Surpresa          |     247 | −3,056 |        3,472 | 0,3787 |             38,281 | 0,0000          |            31,017 | 0,0001         |
+| Principal (06/2003–12/2023)     | Choque estrutural |     247 | 0,280  |        0,534 | 0,6008 |              8,140 | 0,2280          |            12,006 | 0,1004         |
+| Amostra comum (02/2007–12/2023) | Surpresa          |     203 | 2,520  |        5,195 | 0,6277 |             13,622 | 0,0342          |            19,952 | 0,0057         |
+| Amostra comum (02/2007–12/2023) | Choque estrutural |     203 | 0,117  |        0,593 | 0,8431 |             19,608 | 0,0033          |            28,769 | 0,0002         |
+
+*Nota:* Igualdade: H0 γ₁ = … = γ₇ (setores empilhados, erros agrupados por mês, 6 gl). Dif. = 0: H0 todos os γᵢ − βᵢγₘ = 0 (covariância bootstrap, 7 gl).
+
+
+**Tabela 14 — Desvio em relação ao beta (Passo 4): surpresa × choque estrutural**
+
+| Especificação                   | Medida            | Setor            |   Meses | γᵢ      |    βᵢ | βᵢγₘ   | Diferença   | Diferença (1 dp)   | IC inf. (1 dp)   | IC sup. (1 dp)   | p (bootstrap)   | p (Holm)   |
+|:--------------------------------|:------------------|:-----------------|--------:|:--------|------:|:-------|:------------|:-------------------|:-----------------|:-----------------|:----------------|:-----------|
+| Principal (06/2003–12/2023)     | Surpresa          | Produtos básicos |     247 | −0,372  | 0,865 | −2,643 | 2,271       | 0,264              | −0,599           | 0,932            | 0,4952          | 1,0000     |
+| Principal (06/2003–12/2023)     | Surpresa          | Construção       |     203 | 8,391   | 1,513 | −4,623 | 13,014      | 1,510              | −1,398           | 3,921            | 0,4082          | 1,0000     |
+| Principal (06/2003–12/2023)     | Surpresa          | Consumo          |     247 | −4,554  | 0,681 | −2,080 | −2,474      | −0,287             | −0,557           | 0,234            | 0,3692          | 1,0000     |
+| Principal (06/2003–12/2023)     | Surpresa          | Energia          |     247 | −3,013  | 1,206 | −3,686 | 0,673       | 0,078              | −0,631           | 0,638            | 0,9537          | 1,0000     |
+| Principal (06/2003–12/2023)     | Surpresa          | Financeiro       |     247 | 2,802   | 1,196 | −3,654 | 6,456       | 0,749              | 0,234            | 1,123            | 0,0024          | 0,0168     |
+| Principal (06/2003–12/2023)     | Surpresa          | Indústria        |     247 | −10,831 | 1,206 | −3,685 | −7,146      | −0,829             | −1,257           | −0,138           | 0,0172          | 0,1032     |
+| Principal (06/2003–12/2023)     | Surpresa          | Outros           |     247 | −4,376  | 1,022 | −3,123 | −1,253      | −0,145             | −0,568           | 0,145            | 0,3114          | 1,0000     |
+| Principal (06/2003–12/2023)     | Choque estrutural | Produtos básicos |     247 | 0,493   | 0,865 | 0,242  | 0,251       | 0,174              | −0,492           | 1,047            | 0,5841          | 1,0000     |
+| Principal (06/2003–12/2023)     | Choque estrutural | Construção       |     203 | 1,050   | 1,513 | 0,423  | 0,627       | 0,434              | −1,224           | 1,816            | 0,6869          | 1,0000     |
+| Principal (06/2003–12/2023)     | Choque estrutural | Consumo          |     247 | −0,174  | 0,681 | 0,190  | −0,365      | −0,252             | −0,618           | 0,170            | 0,2952          | 1,0000     |
+| Principal (06/2003–12/2023)     | Choque estrutural | Energia          |     247 | 1,055   | 1,206 | 0,337  | 0,717       | 0,496              | 0,084            | 0,923            | 0,0178          | 0,1246     |
+| Principal (06/2003–12/2023)     | Choque estrutural | Financeiro       |     247 | 0,620   | 1,196 | 0,334  | 0,286       | 0,198              | −0,546           | 0,651            | 0,8739          | 1,0000     |
+| Principal (06/2003–12/2023)     | Choque estrutural | Indústria        |     247 | −0,177  | 1,206 | 0,337  | −0,514      | −0,355             | −0,880           | 0,419            | 0,4738          | 1,0000     |
+| Principal (06/2003–12/2023)     | Choque estrutural | Outros           |     247 | 0,170   | 1,022 | 0,286  | −0,116      | −0,080             | −0,380           | 0,190            | 0,5721          | 1,0000     |
+| Amostra comum (02/2007–12/2023) | Surpresa          | Produtos básicos |     203 | 3,119   | 0,806 | 2,031  | 1,088       | 0,096              | −0,811           | 0,942            | 0,8557          | 1,0000     |
+| Amostra comum (02/2007–12/2023) | Surpresa          | Construção       |     203 | 8,391   | 1,513 | 3,812  | 4,579       | 0,403              | −1,304           | 1,867            | 0,7119          | 1,0000     |
+| Amostra comum (02/2007–12/2023) | Surpresa          | Consumo          |     203 | 1,835   | 0,679 | 1,711  | 0,123       | 0,011              | −0,331           | 0,318            | 0,9561          | 1,0000     |
+| Amostra comum (02/2007–12/2023) | Surpresa          | Energia          |     203 | 3,060   | 1,236 | 3,113  | −0,054      | −0,005             | −0,705           | 0,733            | 0,9787          | 1,0000     |
+| Amostra comum (02/2007–12/2023) | Surpresa          | Financeiro       |     203 | 7,322   | 1,226 | 3,090  | 4,233       | 0,372              | −0,033           | 0,887            | 0,0728          | 0,4368     |
+| Amostra comum (02/2007–12/2023) | Surpresa          | Indústria        |     203 | −2,784  | 1,166 | 2,938  | −5,722      | −0,503             | −1,053           | −0,087           | 0,0200          | 0,1400     |
+| Amostra comum (02/2007–12/2023) | Surpresa          | Outros           |     203 | 0,208   | 1,034 | 2,606  | −2,398      | −0,211             | −0,606           | 0,154            | 0,2604          | 1,0000     |
+| Amostra comum (02/2007–12/2023) | Choque estrutural | Produtos básicos |     203 | 0,866   | 0,806 | 0,095  | 0,771       | 0,485              | −0,331           | 1,330            | 0,2470          | 1,0000     |
+| Amostra comum (02/2007–12/2023) | Choque estrutural | Construção       |     203 | 1,050   | 1,513 | 0,178  | 0,872       | 0,549              | −0,600           | 1,750            | 0,3316          | 1,0000     |
+| Amostra comum (02/2007–12/2023) | Choque estrutural | Consumo          |     203 | −0,398  | 0,679 | 0,080  | −0,478      | −0,301             | −0,746           | 0,099            | 0,1596          | 0,9577     |
+| Amostra comum (02/2007–12/2023) | Choque estrutural | Energia          |     203 | 1,273   | 1,236 | 0,145  | 1,128       | 0,710              | 0,281            | 1,151            | 0,0004          | 0,0028     |
+| Amostra comum (02/2007–12/2023) | Choque estrutural | Financeiro       |     203 | −0,286  | 1,226 | 0,144  | −0,430      | −0,271             | −0,748           | 0,200            | 0,2598          | 1,0000     |
+| Amostra comum (02/2007–12/2023) | Choque estrutural | Indústria        |     203 | −0,230  | 1,166 | 0,137  | −0,367      | −0,231             | −0,966           | 0,445            | 0,4930          | 1,0000     |
+| Amostra comum (02/2007–12/2023) | Choque estrutural | Outros           |     203 | −0,196  | 1,034 | 0,121  | −0,318      | −0,200             | −0,510           | 0,120            | 0,2140          | 1,0000     |
+
+*Nota:* Diferença = γᵢ − βᵢγₘ, nas unidades do regressor e por 1 dp. IC e p-valores por bootstrap em blocos móveis de 6 meses (9.999 réplicas); Holm para os 7 testes de cada medida.
+
+
+**Tabela 13 — Respostas do mercado e dos setores: surpresa × choque estrutural**
+
+| Especificação                   | Série            | Medida            | γ       |   EP (NW) | p-valor   | Efeito de 1 dp   | IC inf. (1 dp)   | IC sup. (1 dp)   |   Meses |
+|:--------------------------------|:-----------------|:------------------|:--------|----------:|:----------|:-----------------|:-----------------|:-----------------|--------:|
+| Principal (06/2003–12/2023)     | Mercado          | Surpresa          | −3,056  |     3,472 | 0,3787    | −0,355           | −1,144           | 0,435            |     247 |
+| Principal (06/2003–12/2023)     | Produtos básicos | Surpresa          | −0,372  |     4,579 | 0,9352    | −0,043           | −1,085           | 0,998            |     247 |
+| Principal (06/2003–12/2023)     | Construção       | Surpresa          | 8,391   |    15,334 | 0,5843    | 0,974            | −2,514           | 4,462            |     203 |
+| Principal (06/2003–12/2023)     | Consumo          | Surpresa          | −4,554  |     3,442 | 0,1858    | −0,528           | −1,311           | 0,254            |     247 |
+| Principal (06/2003–12/2023)     | Energia          | Surpresa          | −3,013  |     3,809 | 0,4290    | −0,350           | −1,216           | 0,517            |     247 |
+| Principal (06/2003–12/2023)     | Financeiro       | Surpresa          | 2,802   |     4,032 | 0,4872    | 0,325            | −0,592           | 1,242            |     247 |
+| Principal (06/2003–12/2023)     | Indústria        | Surpresa          | −10,831 |     5,272 | 0,0399    | −1,257           | −2,456           | −0,058           |     247 |
+| Principal (06/2003–12/2023)     | Outros           | Surpresa          | −4,376  |     3,578 | 0,2213    | −0,508           | −1,322           | 0,306            |     247 |
+| Principal (06/2003–12/2023)     | Mercado          | Choque estrutural | 0,280   |     0,534 | 0,6008    | 0,193            | −0,531           | 0,918            |     247 |
+| Principal (06/2003–12/2023)     | Produtos básicos | Choque estrutural | 0,493   |     0,659 | 0,4539    | 0,341            | −0,552           | 1,234            |     247 |
+| Principal (06/2003–12/2023)     | Construção       | Choque estrutural | 1,050   |     1,388 | 0,4495    | 0,726            | −1,156           | 2,609            |     203 |
+| Principal (06/2003–12/2023)     | Consumo          | Choque estrutural | −0,174  |     0,479 | 0,7161    | −0,121           | −0,770           | 0,529            |     247 |
+| Principal (06/2003–12/2023)     | Energia          | Choque estrutural | 1,055   |     0,730 | 0,1483    | 0,730            | −0,260           | 1,719            |     247 |
+| Principal (06/2003–12/2023)     | Financeiro       | Choque estrutural | 0,620   |     0,754 | 0,4109    | 0,429            | −0,594           | 1,452            |     247 |
+| Principal (06/2003–12/2023)     | Indústria        | Choque estrutural | −0,177  |     0,880 | 0,8411    | −0,122           | −1,316           | 1,072            |     247 |
+| Principal (06/2003–12/2023)     | Outros           | Choque estrutural | 0,170   |     0,582 | 0,7707    | 0,117            | −0,671           | 0,906            |     247 |
+| Amostra comum (02/2007–12/2023) | Mercado          | Surpresa          | 2,520   |     5,195 | 0,6277    | 0,222            | −0,674           | 1,117            |     203 |
+| Amostra comum (02/2007–12/2023) | Produtos básicos | Surpresa          | 3,119   |     8,435 | 0,7115    | 0,274            | −1,180           | 1,729            |     203 |
+| Amostra comum (02/2007–12/2023) | Construção       | Surpresa          | 8,391   |    15,334 | 0,5843    | 0,738            | −1,906           | 3,382            |     203 |
+| Amostra comum (02/2007–12/2023) | Consumo          | Surpresa          | 1,835   |     4,414 | 0,6777    | 0,161            | −0,600           | 0,922            |     203 |
+| Amostra comum (02/2007–12/2023) | Energia          | Surpresa          | 3,060   |     5,628 | 0,5867    | 0,269            | −0,701           | 1,239            |     203 |
+| Amostra comum (02/2007–12/2023) | Financeiro       | Surpresa          | 7,322   |     5,965 | 0,2196    | 0,644            | −0,384           | 1,672            |     203 |
+| Amostra comum (02/2007–12/2023) | Indústria        | Surpresa          | −2,784  |     7,420 | 0,7075    | −0,245           | −1,524           | 1,034            |     203 |
+| Amostra comum (02/2007–12/2023) | Outros           | Surpresa          | 0,208   |     6,103 | 0,9728    | 0,018            | −1,034           | 1,071            |     203 |
+| Amostra comum (02/2007–12/2023) | Mercado          | Choque estrutural | 0,117   |     0,593 | 0,8431    | 0,074            | −0,658           | 0,806            |     203 |
+| Amostra comum (02/2007–12/2023) | Produtos básicos | Choque estrutural | 0,866   |     0,744 | 0,2449    | 0,545            | −0,374           | 1,464            |     203 |
+| Amostra comum (02/2007–12/2023) | Construção       | Choque estrutural | 1,050   |     1,388 | 0,4495    | 0,661            | −1,052           | 2,374            |     203 |
+| Amostra comum (02/2007–12/2023) | Consumo          | Choque estrutural | −0,398  |     0,466 | 0,3926    | −0,251           | −0,826           | 0,324            |     203 |
+| Amostra comum (02/2007–12/2023) | Energia          | Choque estrutural | 1,273   |     0,905 | 0,1597    | 0,801            | −0,316           | 1,918            |     203 |
+| Amostra comum (02/2007–12/2023) | Financeiro       | Choque estrutural | −0,286  |     0,937 | 0,7599    | −0,180           | −1,336           | 0,976            |     203 |
+| Amostra comum (02/2007–12/2023) | Indústria        | Choque estrutural | −0,230  |     0,854 | 0,7875    | −0,145           | −1,199           | 0,909            |     203 |
+| Amostra comum (02/2007–12/2023) | Outros           | Choque estrutural | −0,196  |     0,657 | 0,7649    | −0,124           | −0,934           | 0,687            |     203 |
+
+*Nota:* Retornos brutos mensais (%). Erros-padrão Newey-West. Efeito de 1 dp = γ × desvio-padrão do regressor na amostra. Mesma amostra de meses para as duas medidas: a especificação principal começa em 06/2003, primeiro mês do choque estrutural. Unidades: surpresa em p.p.; choque = choque que eleva a Selic em 0,25 p.p. no impacto.
 
 
 ## Integridade dos dados brutos

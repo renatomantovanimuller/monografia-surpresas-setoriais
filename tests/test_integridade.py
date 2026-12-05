@@ -81,3 +81,12 @@ def test_funcoes_estatisticas():
     assert nw_lags(252) == 4
     p = pd.Series([0.01, 0.04, 0.03], index=list("abc"))
     assert holm(p).round(4).to_dict() == {"a": 0.03, "b": 0.06, "c": 0.06}
+
+
+def test_choque_estrutural(surpresa):
+    base, _, v = surpresa
+    assert v["choque_meses"] == 247 and v["choque_inicio"] == "2003-06"
+    assert base.loc[:periodo("2003-05"), "choque"].isna().all()
+    assert base.loc[periodo("2003-06"):, "choque"].notna().all()
+    assert (base.loc[periodo("2003-06"):, "choque"] != 0).all()     # choque definido em todo mês
+    assert 0.2 < v["corr_surpresa_choque"] < 0.5                    # relacionadas, mas medidas distintas

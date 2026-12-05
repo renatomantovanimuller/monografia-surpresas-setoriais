@@ -1,8 +1,8 @@
-"""Etapa 5 — Passos 1 e 2 do roteiro: resposta do mercado e dos setores à surpresa (seções 4.3 e 4.4).
+"""Etapa 5 — Passos 1 e 2: resposta do mercado e dos setores à surpresa monetária.
 
     Passo 1:  Rₘ,ₜ = aₘ + γₘ Sₜ + uₜ           Passo 2:  Rᵢ,ₜ = aᵢ + γᵢ Sₜ + uᵢ,ₜ
 
-Especificação do roteiro: retornos brutos (%). Verificação: retornos excedentes.
+Especificação principal: retornos brutos (%). Verificação: retornos excedentes.
 γ = variação do retorno mensal (p.p.) por 1 p.p. de surpresa; efeitos para 10 pb e 1 desvio-padrão.
 Teste de igualdade H0: γ₁ = … = γ₇ com os setores empilhados e erros agrupados por mês.
 """
@@ -24,12 +24,12 @@ def entradas() -> list:
     return [dados.BASE]
 
 
-def teste_igualdade(b: pd.DataFrame, sufixo: str = "") -> dict:
+def teste_igualdade(b: pd.DataFrame, sufixo: str = "", regressor: str = "surpresa") -> dict:
     longo = b[[s + sufixo for s in SETORES]].copy()
     longo.columns = SETORES
     longo = longo.stack().rename("r").reset_index()
     longo.columns = ["mes", "setor", "r"]
-    longo["S"] = b["surpresa"].reindex(longo["mes"]).values
+    longo["S"] = b[regressor].reindex(longo["mes"]).values
     longo = longo.dropna(subset=["r"]).reset_index(drop=True)
     grupos = pd.factorize(longo["mes"].astype(str))[0]
     m = smf.ols("r ~ 0 + C(setor) + C(setor):S", data=longo).fit(cov_type="cluster", cov_kwds={"groups": grupos})

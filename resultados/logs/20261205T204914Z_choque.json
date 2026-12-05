@@ -1,0 +1,169 @@
+{
+  "etapa": "choque",
+  "inicio_utc": "2026-12-05T20:49:03+00:00",
+  "fim_utc": "2026-12-05T20:49:14+00:00",
+  "commit_git": "3838269-modificado",
+  "config_sha256": "de5b184e34797f418d3fe7787a9fef8281da356df21f47a7497de6dc6affb226",
+  "entradas": {
+    "data/processed/base_mensal.csv": "8b766bbaeecd8777f10ee33d6ffb96352b0066c84abc49c24b44ec6db0fa83a1",
+    "resultados/tabelas/t10_robustez_setores.csv": "232e1c37e4f0d6d8998d5f4dfc5b5157a725ebf463241e46ee4e866c689f825a"
+  },
+  "saidas": {
+    "resultados/tabelas/t12_choque_propriedades.csv": "1e260927af447b80b6370de8502ca480a96068f83708591475f3f3c4b77173d5",
+    "resultados/tabelas/t12_choque_propriedades.md": "1dcfb32bc6563231afb3558109c2d24eba9036c1266bd1e05ca52a02e04e3f85",
+    "resultados/tabelas/t13_choque_respostas.csv": "ded90bd2b52a20f193700777b11d3e9770a45fe30e6c9fd717af0c70c8b1e749",
+    "resultados/tabelas/t13_choque_respostas.md": "99d19f3ea5413c349b0a6757d40da64dd3a7ab66e1ddb573b5bd80c4593e2cfd",
+    "resultados/tabelas/t14_choque_comparacao_beta.csv": "328968cee2ad46e400f2fba6c59aaf7516b36e518af46caeb2b160ed1fa94ff5",
+    "resultados/tabelas/t14_choque_comparacao_beta.md": "4c5fe8662727cc88afdcd68ceb971b1e5ef75dd53c410c41d1af8bcc1d430196",
+    "resultados/tabelas/t15_choque_testes_conjuntos.csv": "5608357303364fa98c6a40a320f8d6acd88e89408f14957f06acd68e7d4ae603",
+    "resultados/tabelas/t15_choque_testes_conjuntos.md": "b479e605a374234000df0c2c65942b1f205dca74b47aaec8e4378ff8a52de995",
+    "resultados/tabelas/t16_estabilidade_desvios.csv": "47c2a829185e49da01f375ca9cbaf895f6e3f1548af9ca63f626a67b981b8016",
+    "resultados/tabelas/t16_estabilidade_desvios.md": "d30cb62d243c35e7a619079b41b3f6b6884623924a13271e5e1bae7c0a937e7a",
+    "resultados/figuras/f08_surpresa_choque.png": "ea2929c881e6006c71483dc9fc18baab6ae2c67819c5543e817a04fc288c430f",
+    "resultados/figuras/f09_choque_diferencas.png": "20097d9c9b63b34a86ee403b0fef79bba5633f83d652992365a1752bba010401"
+  },
+  "resumo": {
+    "testes": [
+      {
+        "Especificação": "Principal (06/2003–12/2023)",
+        "variante": "Surpresa",
+        "n_meses": 247,
+        "gamma_m": -3.0561094721077797,
+        "gamma_m_ep_nw": 3.4718191220861376,
+        "gamma_m_p": 0.37871754481671094,
+        "gamma_m_ic_boot_inf": -8.678915130658444,
+        "gamma_m_ic_boot_sup": 7.381565276168322,
+        "wald_diferencas_zero": 31.01748150144209,
+        "gl": 7,
+        "p_wald": 6.171401076396632e-05,
+        "spearman_obs_vs_implicita": -0.39285714285714296,
+        "p_spearman": 0.3833168704269727,
+        "igualdade_wald": 38.28093892401161,
+        "igualdade_gl": 6,
+        "igualdade_p": 9.89870180484743e-07
+      },
+      {
+        "Especificação": "Principal (06/2003–12/2023)",
+        "variante": "Choque estrutural",
+        "n_meses": 247,
+        "gamma_m": 0.2796533676885854,
+        "gamma_m_ep_nw": 0.5344437614968593,
+        "gamma_m_p": 0.60079290955001,
+        "gamma_m_ic_boot_inf": -0.5463699140648011,
+        "gamma_m_ic_boot_sup": 1.6617743304314399,
+        "wald_diferencas_zero": 12.006152183397518,
+        "gl": 7,
+        "p_wald": 0.10035673204242163,
+        "spearman_obs_vs_implicita": 0.5714285714285715,
+        "p_spearman": 0.18020198891152767,
+        "igualdade_wald": 8.13973387616626,
+        "igualdade_gl": 6,
+        "igualdade_p": 0.22804379743928935
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "variante": "Surpresa",
+        "n_meses": 203,
+        "gamma_m": 2.5197681333535296,
+        "gamma_m_ep_nw": 5.195486203242555,
+        "gamma_m_p": 0.6276821720712399,
+        "gamma_m_ic_boot_inf": -7.782669856670558,
+        "gamma_m_ic_boot_sup": 12.216119084088145,
+        "wald_diferencas_zero": 19.951628971475987,
+        "gl": 7,
+        "p_wald": 0.005675116434034433,
+        "spearman_obs_vs_implicita": 0.5,
+        "p_spearman": 0.2531699951003227,
+        "igualdade_wald": 13.622390088700143,
+        "igualdade_gl": 6,
+        "igualdade_p": 0.03415078609498526
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "variante": "Choque estrutural",
+        "n_meses": 203,
+        "gamma_m": 0.11734801977416073,
+        "gamma_m_ep_nw": 0.5929156331598261,
+        "gamma_m_p": 0.8431100871101069,
+        "gamma_m_ic_boot_inf": -0.9530352831719825,
+        "gamma_m_ic_boot_sup": 1.426203539006753,
+        "wald_diferencas_zero": 28.76888833194062,
+        "gl": 7,
+        "p_wald": 0.00015941970793492056,
+        "spearman_obs_vs_implicita": 0.6071428571428572,
+        "p_spearman": 0.14823116148116164,
+        "igualdade_wald": 19.608243058399943,
+        "igualdade_gl": 6,
+        "igualdade_p": 0.0032507063109197547
+      }
+    ],
+    "financeiro_industria": [
+      {
+        "Especificação": "Principal (06/2003–12/2023)",
+        "variante": "Surpresa",
+        "setor": "Financeiro",
+        "dif_dp": 0.7492088251349346,
+        "dif_p_holm": 0.0168016801680168
+      },
+      {
+        "Especificação": "Principal (06/2003–12/2023)",
+        "variante": "Surpresa",
+        "setor": "Indústria",
+        "dif_dp": -0.8292712504899521,
+        "dif_p_holm": 0.10321032103210322
+      },
+      {
+        "Especificação": "Principal (06/2003–12/2023)",
+        "variante": "Choque estrutural",
+        "setor": "Financeiro",
+        "dif_dp": 0.19780217845139017,
+        "dif_p_holm": 1.0
+      },
+      {
+        "Especificação": "Principal (06/2003–12/2023)",
+        "variante": "Choque estrutural",
+        "setor": "Indústria",
+        "dif_dp": -0.3554429616886368,
+        "dif_p_holm": 1.0
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "variante": "Surpresa",
+        "setor": "Financeiro",
+        "dif_dp": 0.3722894662218808,
+        "dif_p_holm": 0.4368436843684369
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "variante": "Surpresa",
+        "setor": "Indústria",
+        "dif_dp": -0.503320075865966,
+        "dif_p_holm": 0.14001400140014003
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "variante": "Choque estrutural",
+        "setor": "Financeiro",
+        "dif_dp": -0.2708839963239443,
+        "dif_p_holm": 1.0
+      },
+      {
+        "Especificação": "Amostra comum (02/2007–12/2023)",
+        "variante": "Choque estrutural",
+        "setor": "Indústria",
+        "dif_dp": -0.23105967522338144,
+        "dif_p_holm": 1.0
+      }
+    ]
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2"
+  }
+}

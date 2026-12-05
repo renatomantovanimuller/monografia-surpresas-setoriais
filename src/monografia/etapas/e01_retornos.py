@@ -1,4 +1,4 @@
-"""Etapa 1 — Retornos mensais a partir dos dados diários do NEFIN (roteiro 4.1).
+"""Etapa 1 — Retornos mensais a partir dos dados diários do NEFIN
 
 Regras:
   * retorno mensal = prod(1 + r_diário) − 1, só se nenhum dia do mês estiver faltando;

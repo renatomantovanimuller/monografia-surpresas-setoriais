@@ -1,0 +1,42 @@
+{
+  "etapa": "relatorio",
+  "inicio_utc": "2026-12-05T20:49:54+00:00",
+  "fim_utc": "2026-12-05T20:49:54+00:00",
+  "commit_git": "3838269-modificado",
+  "config_sha256": "de5b184e34797f418d3fe7787a9fef8281da356df21f47a7497de6dc6affb226",
+  "entradas": {
+    "resultados/tabelas/t01_descritivas_surpresa.md": "820ac98cd7a9347db7aeca98d1c253de9342c5ed6a069666aecd50d926e68d72",
+    "resultados/tabelas/t02_maiores_surpresas.md": "920e3ae776d8ad9835c9a611c6a9af58ade2af059b4147bf742c46756bd8c93c",
+    "resultados/tabelas/t03_descritivas_retornos.md": "ca631d8b4f533f26fcad467f620953dd2471862b27a09017fc863d0a02fe5918",
+    "resultados/tabelas/t04_betas.md": "d634c7fd9b4035d683547725c8b2ae6cecdb71f4c3652ab03e9bdf7b1d383126",
+    "resultados/tabelas/t05_respostas.md": "35d7024203960d6ad4dd4f6dfc1bae197e6be81687ea2dd02e546f5942fb94f7",
+    "resultados/tabelas/t06_teste_igualdade.md": "47be4b762c11f5886096515abe6864e84b1345ce794731efcfc9e9842da92f1d",
+    "resultados/tabelas/t07_comparacao_beta.md": "51c4ddad538a3a3043a674f380b503aa4abee1b2c0aec4ab96f83c64053601c0",
+    "resultados/tabelas/t08_testes_conjuntos.md": "c7d5c3f184a1da73966268acde47fa348d71d8be216d0a340f983a64a59c6823",
+    "resultados/tabelas/t09_delta_condicional.md": "184e8f511b219095cb52dcf4c92d50a4659d39926aeb8a39227f96d6814cb29e",
+    "resultados/tabelas/t11_robustez_conjunta.md": "89808da56b2f055674011fb60d64706b80073a6c61dbbdcd8d068894206a32bf",
+    "resultados/tabelas/t10_robustez_setores.md": "e2600b83314715fa23edacaaedbb0810b14087849e1cfcf284799f15c6155c23",
+    "resultados/tabelas/t16_estabilidade_desvios.md": "5f8a7c50aa6a2fca199fcb4903bec019c8c8b831ee0a624378e7b1aaa3dbf960",
+    "resultados/tabelas/t12_choque_propriedades.md": "1dcfb32bc6563231afb3558109c2d24eba9036c1266bd1e05ca52a02e04e3f85",
+    "resultados/tabelas/t15_choque_testes_conjuntos.md": "b479e605a374234000df0c2c65942b1f205dca74b47aaec8e4378ff8a52de995",
+    "resultados/tabelas/t14_choque_comparacao_beta.md": "4c5fe8662727cc88afdcd68ceb971b1e5ef75dd53c410c41d1af8bcc1d430196",
+    "resultados/tabelas/t13_choque_respostas.md": "99d19f3ea5413c349b0a6757d40da64dd3a7ab66e1ddb573b5bd80c4593e2cfd"
+  },
+  "saidas": {
+    "resultados/RELATORIO.md": "08c079f3694c280cfff42b05920cf61730dd7468cd82dfa06f050324ebef9e7a"
+  },
+  "resumo": {
+    "figuras": 9,
+    "tabelas": 17
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2"
+  }
+}

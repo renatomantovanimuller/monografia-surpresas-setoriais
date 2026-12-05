@@ -1,0 +1,42 @@
+{
+  "etapa": "surpresa",
+  "inicio_utc": "2026-12-05T20:49:22+00:00",
+  "fim_utc": "2026-12-05T20:49:22+00:00",
+  "commit_git": "3838269-modificado",
+  "config_sha256": "de5b184e34797f418d3fe7787a9fef8281da356df21f47a7497de6dc6affb226",
+  "entradas": {
+    "data/raw/Gomesetal2025_surprise.csv": "c5f37faa42ddaa87179c476bfb85d7f15579588a31677f1b9e5d8dd1b584641c",
+    "data/raw/Gomesetal2025_shock.csv": "a269d7e908b23b6c5d76e468ef9b926004b8ff139c0a10eb5f75c032d5f616b7"
+  },
+  "saidas": {
+    "data/processed/surpresa_mensal.csv": "155041dbd8a1b293db49b08a6aa91c3199273875817e7be28ca387d67b4bd84b",
+    "data/processed/surpresa_eventos.csv": "2acf99738954751190e1a8230a7fe38233a0a1284b8e3cff6b62377207094386"
+  },
+  "resumo": {
+    "n_eventos": 179,
+    "eventos_sem_data_reuniao": 0,
+    "dias_entre_reuniao_e_medicao": [
+      1,
+      2
+    ],
+    "corr_surpresa_delta_meta": 0.6173209406295244,
+    "prop_mesmo_sinal": 0.9516129032258065,
+    "meses_comparados_com_autores": 247,
+    "max_dif_serie_autores": 0.0,
+    "reunioes_absorvidas_no_mes_seguinte": 8,
+    "meses_sem_reuniao": 73,
+    "choque_meses": 247,
+    "choque_inicio": "2003-06",
+    "corr_surpresa_choque": 0.3055051931632968
+  },
+  "versoes": {
+    "python": "3.13.18",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "statsmodels": "0.15.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2"
+  }
+}

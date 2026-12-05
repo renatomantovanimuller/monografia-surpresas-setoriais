@@ -1,0 +1,25 @@
+Especificação,Variante,Setor,Diferença (1 dp),p (Holm)
+Principal,Surpresa — base,Financeiro,0.781871,0.005601
+Principal,Surpresa — sem os 5 meses de maior |S|,Financeiro,0.820861,0.001400
+Principal,Surpresa — só meses com reunião,Financeiro,0.926588,0.000000
+Principal,Choque estrutural,Financeiro,0.197802,1.000000
+Amostra comum,Surpresa — base,Financeiro,0.372289,0.436844
+Amostra comum,Surpresa — sem os 5 meses de maior |S|,Financeiro,0.490139,0.201620
+Amostra comum,Surpresa — só meses com reunião,Financeiro,0.484858,0.188419
+Amostra comum,Choque estrutural,Financeiro,-0.270884,1.000000
+Principal,Surpresa — base,Indústria,-0.834039,0.046805
+Principal,Surpresa — sem os 5 meses de maior |S|,Indústria,-0.663455,0.087609
+Principal,Surpresa — só meses com reunião,Indústria,-0.947766,0.039604
+Principal,Choque estrutural,Indústria,-0.355443,1.000000
+Amostra comum,Surpresa — base,Indústria,-0.503320,0.140014
+Amostra comum,Surpresa — sem os 5 meses de maior |S|,Indústria,-0.550927,0.229223
+Amostra comum,Surpresa — só meses com reunião,Indústria,-0.608465,0.074207
+Amostra comum,Choque estrutural,Indústria,-0.231060,1.000000
+Principal,Surpresa — base,Energia,0.096385,1.000000
+Principal,Surpresa — sem os 5 meses de maior |S|,Energia,0.167799,1.000000
+Principal,Surpresa — só meses com reunião,Energia,0.100718,1.000000
+Principal,Choque estrutural,Energia,0.496221,0.124612
+Amostra comum,Surpresa — base,Energia,-0.004713,1.000000
+Amostra comum,Surpresa — sem os 5 meses de maior |S|,Energia,0.183786,1.000000
+Amostra comum,Surpresa — só meses com reunião,Energia,0.006291,1.000000
+Amostra comum,Choque estrutural,Energia,0.710127,0.002800

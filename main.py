@@ -4,7 +4,7 @@ Uso:
     python main.py                 menu interativo: escolha as etapas a rodar
     python main.py 4 5             roda só as etapas 4 e 5
     python main.py 3-6             roda as etapas 3 a 6
-    python main.py --tudo          roda as etapas 1 a 8, em ordem
+    python main.py --tudo          roda as etapas 1 a 9, em ordem
     python main.py --listar        mostra as etapas e o estado das saídas
     python main.py --verificar     confere o hash dos dados brutos e roda os testes de integridade
 

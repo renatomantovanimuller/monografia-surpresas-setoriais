@@ -1,4 +1,4 @@
-"""Etapa 6 — Passo 4 do roteiro: resposta observada × resposta implícita pelo beta (seções 4.6, 4.7, 5.4, 5.5).
+"""Etapa 6 — Passo 4: resposta observada × resposta implícita pelo beta.
 
 Diferenças com IC por bootstrap em blocos, Holm e teste conjunto (ver `comparacao.py`).
 Verificação alternativa: Rᵢ − Rf = a + b (Rₘ − Rf) + δᵢ S (resposta além do mercado).
